@@ -1,0 +1,32 @@
+.btn {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  z-index: var(--z-whatsapp);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: var(--color-navy);
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-lg);
+  transition: background var(--transition-fast);
+}
+
+.btn:hover {
+  background: var(--color-royal-blue);
+}
+
+@media (max-width: 480px) {
+  .btn {
+    bottom: 88px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+  }
+}
