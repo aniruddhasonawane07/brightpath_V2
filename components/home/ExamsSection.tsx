@@ -1,14 +1,15 @@
 "use client";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { LuStethoscope, LuSettings, LuLandmark, LuFlag, LuClipboardList } from "react-icons/lu";
 import styles from "./ExamsSection.module.css";
 
 const exams = [
-  { name: "NEET", full: "National Eligibility cum Entrance Test", emoji: "🩺", color: "#ef4444", bg: "rgba(239,68,68,0.07)", desc: "For MBBS, BDS, BAMS & all medical courses. Most competitive entrance in India.", seats: "Medical Seats" },
-  { name: "JEE", full: "Joint Entrance Examination (Main & Advanced)", emoji: "⚙️", color: "#1E4DB7", bg: "rgba(30,77,183,0.07)", desc: "For NITs, IITs, and top engineering colleges across India.", seats: "Engineering Seats" },
-  { name: "MHT-CET", full: "Maharashtra Common Entrance Test", emoji: "🏛️", color: "#F0A500", bg: "rgba(240,165,0,0.07)", desc: "Primary entrance for Engineering & Pharmacy admissions in Maharashtra.", seats: "State Engg Seats" },
-  { name: "AIQ", full: "All India Quota Counseling", emoji: "🇮🇳", color: "#10b981", bg: "rgba(16,185,129,0.07)", desc: "15% All India Quota seats in government medical and dental colleges.", seats: "Govt. Medical Seats" },
-  { name: "State CET", full: "Maharashtra State CET (Various)", emoji: "📋", color: "#6B4FBB", bg: "rgba(107,79,187,0.07)", desc: "For MBA-CET, MCA-CET, B.Ed-CET and other state-level professional courses.", seats: "Multiple Courses" },
+  { name: "NEET", full: "National Eligibility cum Entrance Test", icon: LuStethoscope, color: "#ef4444", bg: "rgba(239,68,68,0.07)", desc: "For MBBS, BDS, BAMS & all medical courses. Most competitive entrance in India.", seats: "Medical Seats" },
+  { name: "JEE", full: "Joint Entrance Examination (Main & Advanced)", icon: LuSettings, color: "#1E4DB7", bg: "rgba(30,77,183,0.07)", desc: "For NITs, IITs, and top engineering colleges across India.", seats: "Engineering Seats" },
+  { name: "MHT-CET", full: "Maharashtra Common Entrance Test", icon: LuLandmark, color: "#F0A500", bg: "rgba(240,165,0,0.07)", desc: "Primary entrance for Engineering & Pharmacy admissions in Maharashtra.", seats: "State Engg Seats" },
+  { name: "AIQ", full: "All India Quota Counseling", icon: LuFlag, color: "#10b981", bg: "rgba(16,185,129,0.07)", desc: "15% All India Quota seats in government medical and dental colleges.", seats: "Govt. Medical Seats" },
+  { name: "State CET", full: "Maharashtra State CET (Various)", icon: LuClipboardList, color: "#6B4FBB", bg: "rgba(107,79,187,0.07)", desc: "For MBA-CET, MCA-CET, B.Ed-CET and other state-level professional courses.", seats: "Multiple Courses" },
 ];
 
 export default function ExamsSection() {
@@ -39,7 +40,9 @@ export default function ExamsSection() {
               whileHover={{ y: -8, scale: 1.02 }}
             >
               <div className={styles.cardTop}>
-                <span className={styles.emoji}>{exam.emoji}</span>
+                <div className={styles.examIcon} style={{ background: exam.bg, color: exam.color }}>
+                  <exam.icon size={28} strokeWidth={1.5} />
+                </div>
                 <div className={styles.seatsTag}>{exam.seats}</div>
               </div>
               <h3 className={styles.examName}>{exam.name}</h3>

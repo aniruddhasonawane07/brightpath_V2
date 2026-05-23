@@ -81,17 +81,41 @@
   text-decoration: none;
 }
 
-.whatsapp { background: rgba(37, 211, 102, 0.2); }
-.whatsapp:hover { background: #25d366; transform: translateY(-3px); }
+.whatsapp {
+  background: rgba(37, 211, 102, 0.2);
+}
 
-.instagram { background: rgba(225, 48, 108, 0.2); }
-.instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); transform: translateY(-3px); }
+.whatsapp:hover {
+  background: #25d366;
+  transform: translateY(-3px);
+}
 
-.facebook { background: rgba(66, 103, 178, 0.2); }
-.facebook:hover { background: #4267b2; transform: translateY(-3px); }
+.instagram {
+  background: rgba(225, 48, 108, 0.2);
+}
 
-.linkedin { background: rgba(10, 102, 194, 0.2); }
-.linkedin:hover { background: #0a66c2; transform: translateY(-3px); }
+.instagram:hover {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  transform: translateY(-3px);
+}
+
+.facebook {
+  background: rgba(66, 103, 178, 0.2);
+}
+
+.facebook:hover {
+  background: #4267b2;
+  transform: translateY(-3px);
+}
+
+.linkedin {
+  background: rgba(10, 102, 194, 0.2);
+}
+
+.linkedin:hover {
+  background: #0a66c2;
+  transform: translateY(-3px);
+}
 
 /* Columns */
 .col {}

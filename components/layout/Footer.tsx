@@ -1,6 +1,8 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaInstagram, FaFacebook, FaLinkedin } from "react-icons/fa";
+import { LuClock } from "react-icons/lu";
 import styles from "./Footer.module.css";
 
 const quickLinks = [
@@ -40,7 +42,7 @@ export default function Footer() {
           </Link>
           <p className={styles.tagline}>Your Dream, Our Guidance</p>
           <p className={styles.desc}>
-            Expert admission guidance for Engineering, MBBS, MBA & Diploma courses. 
+            Expert admission guidance for Engineering, MBBS, MBA & Diploma courses.
             Helping students across Pune find their ideal career path.
           </p>
           <div className={styles.socials}>
@@ -113,6 +115,16 @@ export default function Footer() {
               <div className={styles.contactItem}>
                 <FaMapMarkerAlt className={styles.contactIcon} />
                 <span>All Over Pune, Maharashtra</span>
+              </div>
+            </li>
+            <li>
+              <div className={styles.contactItem}>
+                <LuClock className={styles.contactIcon} size={14} />
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: "var(--text-xs)", color: "rgba(255,255,255,0.9)" }}>Office Hours</div>
+                  <div style={{ fontSize: "var(--text-xs)" }}>Mon–Sat: 10am – 7pm</div>
+                  <div style={{ fontSize: "var(--text-xs)" }}>Sun: 11am – 4pm</div>
+                </div>
               </div>
             </li>
           </ul>

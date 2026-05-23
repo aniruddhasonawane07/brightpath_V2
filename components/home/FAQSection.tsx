@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
-import { FiPlus, FiMinus } from "react-icons/fi";
+import { LuPlus, LuMinus, LuMessageCircle } from "react-icons/lu";
 import styles from "./FAQSection.module.css";
 
 const faqs = [
@@ -34,7 +34,7 @@ export default function FAQSection() {
             <h2 className="heading-lg">Frequently Asked <span className="text-gradient">Questions</span></h2>
             <p className={styles.leftDesc}>Have more questions? We&apos;re just a call or message away. Our team is always happy to help!</p>
             <a href="https://wa.me/918459606708" target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp" style={{ marginTop: "var(--space-5)" }}>
-              💬 Ask on WhatsApp
+              <LuMessageCircle size={18} /> Ask on WhatsApp
             </a>
           </motion.div>
 
@@ -54,7 +54,7 @@ export default function FAQSection() {
                 >
                   <span>{faq.q}</span>
                   <span className={styles.icon}>
-                    {open === i ? <FiMinus /> : <FiPlus />}
+                    {open === i ? <LuMinus size={18} /> : <LuPlus size={18} />}
                   </span>
                 </button>
                 <AnimatePresence>

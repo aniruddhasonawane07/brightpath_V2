@@ -26,8 +26,18 @@
   justify-content: space-between;
 }
 
-.emoji {
-  font-size: 2rem;
+.examIcon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base);
+}
+
+.card:hover .examIcon {
+  transform: scale(1.1) rotate(-5deg);
 }
 
 .seatsTag {

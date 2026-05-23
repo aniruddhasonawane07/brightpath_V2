@@ -34,9 +34,9 @@ export default function WhyChooseUsSection() {
             <div className={styles.statCards}>
               {[
                 { n: "1000+", l: "Students Guided", c: "#1E4DB7" },
-                { n: "50+",   l: "Partner Colleges", c: "#F0A500" },
-                { n: "98%",   l: "Satisfaction Rate", c: "#6B4FBB" },
-                { n: "100%",  l: "Transparent",       c: "#10b981" },
+                { n: "50+", l: "Partner Colleges", c: "#F0A500" },
+                { n: "98%", l: "Satisfaction Rate", c: "#6B4FBB" },
+                { n: "100%", l: "Transparent", c: "#10b981" },
               ].map((s) => (
                 <div key={s.l} className={styles.miniStat} style={{ borderColor: s.c }}>
                   <span className={styles.miniNum} style={{ color: s.c }}>{s.n}</span>

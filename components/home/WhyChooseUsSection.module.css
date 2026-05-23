@@ -1,4 +1,6 @@
-.section { background: var(--color-white); }
+.section {
+  background: var(--color-white);
+}
 
 .inner {
   display: grid;
@@ -44,7 +46,7 @@
 
 .accentCard p {
   font-size: var(--text-sm);
-  color: rgba(255,255,255,0.75);
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.7;
 }
 
@@ -128,10 +130,18 @@
 }
 
 @media (max-width: 1024px) {
-  .inner { grid-template-columns: 1fr; gap: var(--space-8); }
-  .statCards { grid-template-columns: repeat(4, 1fr); }
+  .inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .statCards {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
-  .statCards { grid-template-columns: 1fr 1fr; }
+  .statCards {
+    grid-template-columns: 1fr 1fr;
+  }
 }

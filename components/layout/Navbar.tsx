@@ -20,10 +20,12 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const isHome = pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll(); // set initial state
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -38,9 +40,11 @@ export default function Navbar() {
 
   if (isAdmin) return null;
 
+  const isTransparent = isHome && !scrolled;
+
   return (
     <>
-      <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
+      <header className={`${styles.navbar} ${scrolled ? styles.scrolled : ""} ${isTransparent ? styles.transparent : ""}`}>
         <div className={`container ${styles.inner}`}>
           {/* Logo */}
           <Link href="/" className={styles.logo}>
@@ -130,10 +134,10 @@ export default function Navbar() {
               </nav>
               <div className={styles.drawerFooter}>
                 <Link href="/path-finder" className="btn btn-gold" style={{ width: "100%", justifyContent: "center" }}>
-                  🎯 Find My Path
+                  Find My Path
                 </Link>
-                <a href="tel:8459606708" className="btn btn-outline" style={{ width: "100%", justifyContent: "center", marginTop: "0.75rem" }}>
-                  📞 Call Us: 8459606708
+                <a href="tel:8459606708" className="btn btn-outline" style={{ width: "100%", justifyContent: "center" }}>
+                  Call: 8459606708
                 </a>
               </div>
             </motion.div>

@@ -1,4 +1,6 @@
-.section { background: var(--color-cream); }
+.section {
+  background: var(--color-cream);
+}
 
 .slider {}
 
@@ -154,11 +156,21 @@
 }
 
 @media (max-width: 1024px) {
-  .cards { grid-template-columns: 1fr 1fr; }
-  .cards > *:last-child { display: none; }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cards>*:last-child {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
-  .cards { grid-template-columns: 1fr; }
-  .cards > *:nth-child(n+2) { display: none; }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .cards>*:nth-child(n+2) {
+    display: none;
+  }
 }

@@ -3,6 +3,11 @@ import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import Image from "next/image";
 import Link from "next/link";
+import { 
+  LuTarget, LuHandshake, LuLightbulb, LuHeart,
+  LuStar, LuUsers, LuGraduationCap, LuBuilding2,
+  LuArrowRight, LuBriefcase, LuStethoscope, LuBookOpen
+} from "react-icons/lu";
 import styles from "./AboutPage.module.css";
 
 const timeline = [
@@ -15,16 +20,22 @@ const timeline = [
 ];
 
 const values = [
-  { icon: "🎯", title: "Student First", desc: "Every decision we make is guided by what is best for the student, not by commissions or partnerships." },
-  { icon: "🤝", title: "Genuine Trust", desc: "We build long-term relationships with families. Honesty and transparency are at our core." },
-  { icon: "💡", title: "Expert Knowledge", desc: "Deep expertise in Maharashtra's admission system, DTE, DMER, AIQ, and state counseling processes." },
-  { icon: "❤️", title: "Personalized Care", desc: "We treat every student as our own child. No generic advice — every solution is tailored specifically." },
+  { icon: LuTarget, title: "Student First", desc: "Every decision we make is guided by what is best for the student, not by commissions or partnerships.", color: "#1E4DB7" },
+  { icon: LuHandshake, title: "Genuine Trust", desc: "We build long-term relationships with families. Honesty and transparency are at our core.", color: "#10b981" },
+  { icon: LuLightbulb, title: "Expert Knowledge", desc: "Deep expertise in Maharashtra's admission system, DTE, DMER, AIQ, and state counseling processes.", color: "#F0A500" },
+  { icon: LuHeart, title: "Personalized Care", desc: "We treat every student as our own child. No generic advice — every solution is tailored specifically.", color: "#ef4444" },
 ];
 
 const counselors = [
-  { name: "Senior Career Counselor", exp: "8+ Years Experience", spec: "Engineering Admissions Specialist", emoji: "👨‍💼" },
-  { name: "Medical Admissions Expert", exp: "6+ Years Experience", spec: "NEET & MBBS Specialist", emoji: "👩‍⚕️" },
-  { name: "Academic Counselor", exp: "5+ Years Experience", spec: "MBA & Diploma Guidance", emoji: "👩‍💼" },
+  { name: "Senior Career Counselor", exp: "8+ Years Experience", spec: "Engineering Admissions Specialist", icon: LuBriefcase, color: "#1E4DB7" },
+  { name: "Medical Admissions Expert", exp: "6+ Years Experience", spec: "NEET & MBBS Specialist", icon: LuStethoscope, color: "#10b981" },
+  { name: "Academic Counselor", exp: "5+ Years Experience", spec: "MBA & Diploma Guidance", icon: LuBookOpen, color: "#6B4FBB" },
+];
+
+const vmCards = [
+  { icon: LuStar, color: "#F0A500", title: "Our Vision", desc: "To be Maharashtra's most trusted and student-centric educational consultancy — where every student gets the guidance they deserve to reach their full potential." },
+  { icon: LuTarget, color: "#1E4DB7", title: "Our Mission", desc: "To simplify the complex admission process by providing honest, transparent, and personalized guidance — ensuring no student misses their dream college due to lack of information." },
+  { icon: LuHeart, color: "#ef4444", title: "Why We Started", desc: "We saw too many talented students missing out on great colleges due to confusing processes and misleading advice. Bright Path was born to change that — with integrity at its heart." },
 ];
 
 export default function AboutPage() {
@@ -37,6 +48,7 @@ export default function AboutPage() {
       {/* Hero Banner */}
       <section className={styles.hero} ref={heroRef}>
         <div className={styles.heroBg} />
+        <div className={styles.heroBgOrb} />
         <div className="container">
           <motion.div
             className={styles.heroContent}
@@ -44,9 +56,23 @@ export default function AboutPage() {
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7 }}
           >
-            <Image src="/logo.png" alt="Bright Path Consultancy" width={100} height={100} className={styles.heroLogo} />
+            <Image src="/logo.png" alt="Bright Path Consultancy" width={90} height={90} className={styles.heroLogo} />
             <h1 className={styles.heroTitle}>About <span>Bright Path Consultancy</span></h1>
             <p className={styles.heroSub}>We are Pune&apos;s trusted partner in shaping successful careers through honest, personalized admission guidance.</p>
+            <div className={styles.heroStats}>
+              {[
+                { icon: LuUsers, n: "1000+", l: "Students Guided" },
+                { icon: LuBuilding2, n: "50+", l: "Partner Colleges" },
+                { icon: LuStar, n: "98%", l: "Satisfaction Rate" },
+                { icon: LuGraduationCap, n: "5+", l: "Years Experience" },
+              ].map((s) => (
+                <div key={s.l} className={styles.heroStat}>
+                  <s.icon size={20} color="#F0A500" />
+                  <span className={styles.heroStatNum}>{s.n}</span>
+                  <span className={styles.heroStatLabel}>{s.l}</span>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
@@ -54,22 +80,28 @@ export default function AboutPage() {
       {/* Vision & Mission */}
       <section className={`section ${styles.vmSection}`}>
         <div className="container">
+          <div className="section-title">
+            <span className="section-badge">✦ Our Foundation</span>
+            <h2 className="heading-lg">Built on <span className="text-gradient">Purpose & Integrity</span></h2>
+          </div>
           <div className={styles.vmGrid}>
-            <motion.div className={styles.vmCard} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-              <div className={styles.vmIcon}>🌟</div>
-              <h2>Our Vision</h2>
-              <p>To be Maharashtra&apos;s most trusted and student-centric educational consultancy — where every student gets the guidance they deserve to reach their full potential.</p>
-            </motion.div>
-            <motion.div className={styles.vmCard} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.15 }}>
-              <div className={styles.vmIcon}>🎯</div>
-              <h2>Our Mission</h2>
-              <p>To simplify the complex admission process by providing honest, transparent, and personalized guidance — ensuring no student misses their dream college due to lack of information.</p>
-            </motion.div>
-            <motion.div className={styles.vmCard} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }}>
-              <div className={styles.vmIcon}>💫</div>
-              <h2>Why We Started</h2>
-              <p>We saw too many talented students missing out on great colleges due to confusing processes and misleading advice. Bright Path was born to change that — with integrity at its heart.</p>
-            </motion.div>
+            {vmCards.map((c, i) => (
+              <motion.div
+                key={c.title}
+                className={styles.vmCard}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.12 }}
+                whileHover={{ y: -6 }}
+              >
+                <div className={styles.vmIcon} style={{ background: `${c.color}14`, color: c.color }}>
+                  <c.icon size={28} />
+                </div>
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
@@ -86,14 +118,16 @@ export default function AboutPage() {
               <motion.div
                 key={v.title}
                 className={styles.valueCard}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={valInView ? { opacity: 1, scale: 1 } : {}}
+                initial={{ opacity: 0, y: 30 }}
+                animate={valInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -6 }}
               >
-                <span className={styles.valueIcon}>{v.icon}</span>
-                <h3>{v.title}</h3>
-                <p>{v.desc}</p>
+                <div className={styles.valueIcon} style={{ background: `${v.color}12`, color: v.color }}>
+                  <v.icon size={28} />
+                </div>
+                <h3 className={styles.valueTitle}>{v.title}</h3>
+                <p className={styles.valueDesc}>{v.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -114,7 +148,7 @@ export default function AboutPage() {
                 className={`${styles.timelineItem} ${i % 2 === 0 ? styles.left : styles.right}`}
                 initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
                 animate={timeInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: i * 0.12 }}
+                transition={{ delay: i * 0.1 }}
               >
                 <div className={styles.timelineContent}>
                   <div className={styles.timelineYear}>{item.year}</div>
@@ -148,10 +182,15 @@ export default function AboutPage() {
                 transition={{ delay: i * 0.12 }}
                 whileHover={{ y: -8 }}
               >
-                <div className={styles.teamAvatar}>{c.emoji}</div>
+                <div className={styles.teamAvatar} style={{ background: `${c.color}12`, borderColor: `${c.color}30` }}>
+                  <c.icon size={40} color={c.color} strokeWidth={1.5} />
+                </div>
                 <h3 className={styles.teamName}>{c.name}</h3>
                 <div className={styles.teamExp}>{c.exp}</div>
                 <div className={styles.teamSpec}>{c.spec}</div>
+                <div className={styles.teamRating}>
+                  {[1,2,3,4,5].map(s => <LuStar key={s} fill="#F59E0B" color="#F59E0B" size={14} />)}
+                </div>
               </motion.div>
             ))}
           </div>
@@ -163,15 +202,21 @@ export default function AboutPage() {
         <div className="container">
           <motion.div
             className={styles.ctaBox}
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
             <h2>Ready to Find Your Dream College?</h2>
             <p>Let our expert counselors guide you to the perfect career path — completely personalized for you.</p>
             <div className={styles.ctaBtns}>
-              <Link href="/path-finder" className="btn btn-gold">🎯 Use Path Finder</Link>
-              <Link href="/contact" className="btn btn-white">📞 Book a Free Call</Link>
+              <Link href="/path-finder" className="btn btn-gold">
+                <LuTarget size={18} />
+                Use Path Finder
+              </Link>
+              <Link href="/contact" className="btn btn-white">
+                <LuArrowRight size={18} />
+                Book a Free Call
+              </Link>
             </div>
           </motion.div>
         </div>

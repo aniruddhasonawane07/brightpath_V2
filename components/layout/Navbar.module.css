@@ -1,3 +1,4 @@
+/* ── NAVBAR ──────────────────────────── */
 .navbar {
   position: fixed;
   top: 0;
@@ -5,17 +6,31 @@
   right: 0;
   z-index: var(--z-sticky);
   height: var(--navbar-height);
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
   border-bottom: 1px solid transparent;
-  transition: all var(--transition-slow);
+  transition:
+    background var(--transition-slow),
+    backdrop-filter var(--transition-slow),
+    border-color var(--transition-slow),
+    box-shadow var(--transition-slow);
 }
 
 .scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-md);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--color-border-light);
+  box-shadow: 0 4px 24px rgba(10, 22, 40, 0.06);
+}
+
+/* Fully transparent over hero — hero bg is light so navy text still works */
+.transparent {
+  background: rgba(255, 255, 255, 0) !important;
+  backdrop-filter: blur(0px) !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .inner {
@@ -26,6 +41,7 @@
   gap: var(--space-6);
 }
 
+/* ── Logo ─── */
 .logo {
   display: flex;
   align-items: center;
@@ -55,13 +71,14 @@
 }
 
 .logoSub {
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 600;
   color: var(--color-gold-dark);
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
+/* ── Desktop Nav ─── */
 .desktopNav {
   display: flex;
   align-items: center;
@@ -75,12 +92,32 @@
   font-weight: 500;
   color: var(--color-text-secondary);
   border-radius: var(--radius-md);
-  transition: color var(--transition-fast);
   text-decoration: none;
+  transition: color var(--transition-fast);
+  overflow: hidden;
+}
+
+/* Hover underline animation */
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-royal-blue), var(--color-gold));
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-base);
+  transform-origin: center;
 }
 
 .navLink:hover {
   color: var(--color-royal-blue);
+}
+
+.navLink:hover::after {
+  transform: translateX(-50%) scaleX(1);
 }
 
 .active {
@@ -88,16 +125,18 @@
   font-weight: 600;
 }
 
+/* Framer Motion active bar (replaces ::after for active link) */
 .activeBar {
   position: absolute;
-  bottom: -2px;
-  left: 10%;
-  right: 10%;
-  height: 3px;
+  bottom: 4px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
   background: linear-gradient(90deg, var(--color-royal-blue), var(--color-gold));
   border-radius: var(--radius-full);
 }
 
+/* ── CTA Group ─── */
 .ctaGroup {
   display: flex;
   align-items: center;
@@ -106,9 +145,11 @@
 
 .ctaBtn {
   font-size: var(--text-sm);
-  padding: 0.6rem 1.25rem;
+  padding: 0.55rem 1.2rem;
+  font-weight: 600;
 }
 
+/* ── Hamburger ─── */
 .hamburger {
   display: none;
   align-items: center;
@@ -128,12 +169,12 @@
   background: var(--color-border);
 }
 
-/* ---- MOBILE DRAWER ---- */
+/* ── Mobile Drawer ─── */
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 22, 40, 0.6);
-  backdrop-filter: blur(4px);
+  background: rgba(10, 22, 40, 0.55);
+  backdrop-filter: blur(6px);
   z-index: calc(var(--z-sticky) + 1);
 }
 
@@ -147,7 +188,7 @@
   z-index: calc(var(--z-sticky) + 2);
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow-xl);
+  box-shadow: -8px 0 40px rgba(10, 22, 40, 0.15);
 }
 
 .drawerHeader {
@@ -156,6 +197,7 @@
   gap: var(--space-3);
   padding: var(--space-5) var(--space-6);
   border-bottom: 1px solid var(--color-border-light);
+  background: var(--color-cream);
 }
 
 .closeBtn {
@@ -182,8 +224,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: var(--space-6);
-  gap: var(--space-2);
+  padding: var(--space-5) var(--space-5);
+  gap: var(--space-1);
   overflow-y: auto;
 }
 
@@ -201,31 +243,29 @@
 .drawerLink:hover {
   background: var(--color-light-gray);
   color: var(--color-royal-blue);
+  padding-left: 1.4rem;
 }
 
 .drawerActive {
-  background: rgba(30, 77, 183, 0.08);
+  background: rgba(30, 77, 183, 0.07);
   color: var(--color-royal-blue);
   font-weight: 600;
 }
 
 .drawerFooter {
-  padding: var(--space-6);
+  padding: var(--space-5) var(--space-6);
   border-top: 1px solid var(--color-border-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
-/* ---- RESPONSIVE ---- */
+/* ── Responsive ─── */
 @media (max-width: 1024px) {
-  .desktopNav {
-    display: none;
-  }
-  .hamburger {
-    display: flex;
-  }
+  .desktopNav { display: none; }
+  .hamburger { display: flex; }
 }
 
 @media (max-width: 480px) {
-  .logoText {
-    display: none;
-  }
+  .logoText { display: none; }
 }
