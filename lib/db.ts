@@ -24,6 +24,18 @@ export async function submitPathFinder(data: Record<string, unknown>) {
   }
 }
 
+/* ── CONSULTATION STATUS ────────────────────── */
+export async function updateConsultationStatus(id: string, status: boolean): Promise<void> {
+  const { error } = await supabase
+    .from("path_finder_submissions")
+    .update({ consultation_status: status })
+    .eq("id", id);
+  if (error) {
+    console.error("[Supabase] consultation_status update error:", error.message, error.code);
+    throw new Error(error.message);
+  }
+}
+
 /* ── TESTIMONIALS ──────────────────────────── */
 export async function getTestimonials() {
   const { data, error } = await supabase

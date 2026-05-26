@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   generateRecommendation,
-  BRANCH_OPTIONS,
   CITY_OPTIONS,
   BUDGET_OPTIONS,
   CATEGORY_OPTIONS,
@@ -13,6 +12,8 @@ import {
   type Recommendation,
 } from "@/lib/pathfinderLogic";
 import { submitPathFinder } from "@/lib/db";
+import CollegeSelector from "./CollegeSelector";
+import BranchSelector from "./BranchSelector";
 import styles from "./PathFinderPage.module.css";
 
 const TOTAL_STEPS = 6;
@@ -31,7 +32,7 @@ type FormData = {
   careerInterest: string;
   preferredCity: string;
   preferredColleges: string[];
-  preferredBranch: string;
+  preferredBranch: string[]; // ordered preference array
   tenth: string;
   twelfth: string;
   entranceExam: string;
@@ -48,7 +49,7 @@ const initialForm: FormData = {
   careerInterest: "",
   preferredCity: "",
   preferredColleges: [],
-  preferredBranch: "",
+  preferredBranch: [],
   tenth: "",
   twelfth: "",
   entranceExam: "",
@@ -152,7 +153,7 @@ export default function PathFinderPage() {
       careerInterest: form.careerInterest,
       preferredCity: form.preferredCity,
       preferredColleges: form.preferredColleges,
-      preferredBranch: form.preferredBranch,
+      preferredBranch: form.preferredBranch[0] || "", // use top preference for recommendation engine
       tenth: parseFloat(form.tenth) || 0,
       twelfth: parseFloat(form.twelfth) || 0,
       entranceExam: form.entranceExam,
@@ -169,8 +170,8 @@ export default function PathFinderPage() {
       await submitPathFinder({
         career_interest: form.careerInterest,
         preferred_city: form.preferredCity,
-        preferred_colleges: form.preferredColleges,
-        preferred_branch: form.preferredBranch,
+        preferred_colleges: form.preferredColleges,       // text[] ordered array
+        preferred_branch: form.preferredBranch,           // text[] ordered array
         tenth: form.tenth,
         twelfth: form.twelfth,
         entrance_exam: form.entranceExam,
@@ -190,8 +191,6 @@ export default function PathFinderPage() {
     setSubmitting(false);
     setStep(7);
   };
-
-  const branches = BRANCH_OPTIONS[form.careerInterest] || [];
 
   const pageVariants = {
     initial: { opacity: 0, x: 40 },
@@ -292,88 +291,31 @@ export default function PathFinderPage() {
                   {/* ── STEP 3 — Colleges (optional) ── */}
                   {step === 3 && (
                     <div>
-                      <h2 className={styles.stepTitle}>Any college preferences?</h2>
+                      <h2 className={styles.stepTitle}>Any college preferences? 🏛️</h2>
                       <p className={styles.stepDesc}>
-                        Type a college name and press <strong>Enter</strong> to add it. This step is optional.
+                        Search and select colleges in your preferred order. You can drag to rearrange.
                       </p>
-                      <div className="form-group">
-                        <label className="form-label">Add Preferred College(s)</label>
-                        <div className={styles.collegeInput}>
-                          <input
-                            className="form-input"
-                            placeholder="e.g. COEP Pune, PICT Pune..."
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === ",") {
-                                const val = (e.target as HTMLInputElement).value.trim();
-                                if (val) {
-                                  set("preferredColleges", [...form.preferredColleges, val]);
-                                  (e.target as HTMLInputElement).value = "";
-                                }
-                                e.preventDefault();
-                              }
-                            }}
-                          />
-                          <span className={styles.inputHint}>Press Enter to add each college</span>
-                        </div>
-                      </div>
-                      {form.preferredColleges.length > 0 && (
-                        <div className={styles.collegeTags}>
-                          {form.preferredColleges.map((c, i) => (
-                            <span key={i} className={styles.collegeTag}>
-                              {c}
-                              <button
-                                onClick={() =>
-                                  set(
-                                    "preferredColleges",
-                                    form.preferredColleges.filter((_, j) => j !== i)
-                                  )
-                                }
-                              >
-                                ×
-                              </button>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                      <p className={styles.skipNote}>
-                        💡 You can skip this step if you don&apos;t have preferences yet.
-                      </p>
+                      <CollegeSelector
+                        city={form.preferredCity}
+                        field={form.careerInterest}
+                        value={form.preferredColleges}
+                        onChange={(colleges) => set("preferredColleges", colleges)}
+                      />
                     </div>
                   )}
 
                   {/* ── STEP 4 — Branch (optional for undecided) ── */}
                   {step === 4 && (
                     <div>
-                      <h2 className={styles.stepTitle}>Which branch or department?</h2>
+                      <h2 className={styles.stepTitle}>Preferred Branches? 🎓</h2>
                       <p className={styles.stepDesc}>
-                        {form.careerInterest === "Undecided" || !branches.length
-                          ? "Our counselors will help you decide! You can proceed to the next step."
-                          : "Select your preferred specialization. You can skip if undecided."}
+                        Select your top branch preferences in order — pick at least 3 for best results.
                       </p>
-                      {branches.length > 0 ? (
-                        <div className={styles.branchGrid}>
-                          {branches.map((b) => (
-                            <motion.button
-                              key={b}
-                              className={`${styles.branchBtn} ${form.preferredBranch === b ? styles.branchBtnSelected : ""}`}
-                              onClick={() =>
-                                set("preferredBranch", form.preferredBranch === b ? "" : b)
-                              }
-                              whileHover={{ scale: 1.03 }}
-                            >
-                              {b}
-                            </motion.button>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className={styles.undecidedNote}>
-                          <span>🎯</span>
-                          <p>
-                            No worries! Our counselors will assess your interests and suggest the perfect
-                            branch for you during your personalized session.
-                          </p>
-                        </div>
-                      )}
+                      <BranchSelector
+                        careerInterest={form.careerInterest}
+                        value={form.preferredBranch}
+                        onChange={(branches) => set("preferredBranch", branches)}
+                      />
                     </div>
                   )}
 

@@ -1,0 +1,366 @@
+/* CollegeSelector.module.css */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* ── Search Input ─────────────────────────────── */
+.searchWrapper {
+  position: relative;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  background: var(--color-white);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 0 var(--space-4);
+  gap: var(--space-3);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inputRow:focus-within {
+  border-color: var(--color-royal-blue);
+  box-shadow: 0 0 0 4px rgba(30, 77, 183, 0.1);
+}
+
+.searchIcon {
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0.85rem 0;
+  font-size: var(--text-sm);
+  font-family: inherit;
+  color: var(--color-navy);
+  background: transparent;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.searchInput:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clearBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  padding: 4px 6px;
+  border-radius: 50%;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.clearBtn:hover {
+  background: rgba(0,0,0,0.06);
+  color: var(--color-navy);
+}
+
+/* ── Dropdown ─────────────────────────────────── */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+  list-style: none;
+  padding: var(--space-2) 0;
+  z-index: 100;
+  overflow: hidden;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.dropdown::-webkit-scrollbar {
+  width: 4px;
+}
+.dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dropdown::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+.dropdownHint {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-style: italic;
+  border-bottom: 1px solid var(--color-border-light);
+  margin-bottom: var(--space-1);
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: background 0.12s;
+  user-select: none;
+}
+
+.dropdownItem:hover,
+.dropdownItemActive {
+  background: rgba(30, 77, 183, 0.05);
+}
+
+.dropdownName {
+  flex: 1;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-navy);
+  line-height: 1.4;
+}
+
+.highlight {
+  background: rgba(30, 77, 183, 0.15);
+  color: var(--color-royal-blue);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.typeBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 1px solid;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.addIcon {
+  color: var(--color-royal-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.dropdownItem:hover .addIcon,
+.dropdownItemActive .addIcon {
+  opacity: 1;
+}
+
+.noResults {
+  padding: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ── Add Custom Button ────────────────────────── */
+.addCustomBtn {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--color-royal-blue);
+  background: rgba(30, 77, 183, 0.06);
+  border: 1.5px dashed rgba(30, 77, 183, 0.3);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+.addCustomBtn:hover {
+  background: rgba(30, 77, 183, 0.1);
+}
+
+/* ── Preference Section ───────────────────────── */
+.preferenceSection {
+  overflow: hidden;
+}
+
+.prefHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.prefTitle {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.prefHint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-light-gray);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.prefList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ── Preference Card ──────────────────────────── */
+.prefCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  cursor: grab;
+  user-select: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.prefCard:hover {
+  border-color: rgba(30, 77, 183, 0.3);
+  box-shadow: 0 4px 16px rgba(30, 77, 183, 0.1);
+}
+
+.dragHandle {
+  color: var(--color-text-muted);
+  cursor: grab;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.dragHandle:hover {
+  color: var(--color-royal-blue);
+}
+
+.rankBadge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-royal-blue), #3b6ef0);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(30, 77, 183, 0.35);
+}
+
+.prefInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.prefName {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prefOrder {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-royal-blue);
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+
+.removeBtn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+}
+
+/* ── Empty State ──────────────────────────────── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  background: var(--color-cream);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 2.5rem;
+}
+
+.emptyState p {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+/* ── Skip Note ────────────────────────────────── */
+.skipNote {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 480px) {
+  .prefName {
+    white-space: normal;
+  }
+
+  .dropdown {
+    max-height: 260px;
+  }
+
+  .prefCard {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+}
